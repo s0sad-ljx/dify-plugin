@@ -37,18 +37,18 @@ parameters:
   name: table_id
   required: false
   type: string
-- form: llm
-  human_description:
-    en_US: Name of the multidimensional table data, either table_name or table_id
-      must be provided, cannot be empty simultaneously.
-    zh_Hans: 多维表格数据表的名称，table_name 和 table_id 至少需要提供一个，不能同时为空。
-  label:
-    en_US: table_name
-    zh_Hans: table_name
-  llm_description: 多维表格数据表的名称，table_name 和 table_id 至少需要提供一个，不能同时为空。
-  name: table_name
-  required: false
-  type: string
+#- form: llm
+#  human_description:
+#    en_US: Name of the multidimensional table data, either table_name or table_id
+#      must be provided, cannot be empty simultaneously.
+#    zh_Hans: 多维表格数据表的名称，table_name 和 table_id 至少需要提供一个，不能同时为空。
+#  label:
+#    en_US: table_name
+#    zh_Hans: table_name
+#  llm_description: 多维表格数据表的名称，table_name 和 table_id 至少需要提供一个，不能同时为空。
+#  name: table_name
+#  required: false
+#  type: string
 - form: llm
   human_description:
     en_US: 'List of records to be updated in this request. Example value: [{"fields":{"multi-line-text":"text
@@ -101,3 +101,23 @@ parameters:
     value: user_id
   required: false
   type: select
+- form: form
+  human_description:
+    en_US: App ID for authentication, will override provider config if provided.
+    zh_Hans: 认证用的 App ID，如果提供将覆盖 provider 配置。
+  label:
+    en_US: App ID
+  llm_description: 认证用的 App ID，如果提供将覆盖 provider 配置。
+  name: app_id
+  required: false
+  type: string
+- form: form
+  human_description:
+    en_US: App Secret for authentication, will override provider config if provided.
+    zh_Hans: 认证用的 App Secret，如果提供将覆盖 provider 配置。
+  label:
+    en_US: App Secret
+  llm_description: 认证用的 App Secret，如果提供将覆盖 provider 配置。
+  name: app_secret
+  required: false
+  type: secret-input

@@ -55,3 +55,23 @@ parameters:
   name: folder_token
   required: false
   type: string
+- form: form
+  human_description:
+    en_US: App ID for authentication, will override provider config if provided.
+    zh_Hans: 认证用的 App ID，如果提供将覆盖 provider 配置。
+  label:
+    en_US: App ID
+  llm_description: 认证用的 App ID，如果提供将覆盖 provider 配置。
+  name: app_id
+  required: false
+  type: string
+- form: form
+  human_description:
+    en_US: App Secret for authentication, will override provider config if provided.
+    zh_Hans: 认证用的 App Secret，如果提供将覆盖 provider 配置。
+  label:
+    en_US: App Secret
+  llm_description: 认证用的 App Secret，如果提供将覆盖 provider 配置。
+  name: app_secret
+  required: false
+  type: secret-input

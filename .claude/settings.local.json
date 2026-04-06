@@ -3,7 +3,8 @@
     "allow": [
       "Bash(python:*)",
       "WebSearch",
-      "Bash(./dify-plugin-windows-amd64.exe plugin:*)"
+      "Bash(./dify-plugin-windows-amd64.exe plugin:*)",
+      "Bash(ssh-keygen:*)"
     ]
   }
 }
