@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(E:/tool/dify_plugin/dify-plugin-windows-amd64.exe plugin:*)",
+      "Bash(ls:*)",
+      "Bash(./dify-plugin-windows-amd64.exe plugin:*)"
+    ]
+  }
+}

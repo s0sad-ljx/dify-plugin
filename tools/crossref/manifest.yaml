@@ -1,0 +1,38 @@
+author: langgenius
+created_at: "2024-09-20T08:03:44.658609186Z"
+description:
+  en_US:
+    Crossref is a cross-publisher reference linking registration query system
+    using DOI technology created in 2000. Crossref establishes cross-database links
+    between the reference list and citation full text of papers, making it very convenient
+    for readers to access the full text of papers.
+  zh_Hans: Crossref是于2000年创建的使用DOI技术的跨出版商参考文献链接注册查询系统。Crossref建立了在论文的参考文献列表和引文全文之间的跨数据库链接，使得读者能够非常便捷地获取文献全文。
+icon: icon.svg
+label:
+  en_US: CrossRef
+  zh_Hans: CrossRef
+meta:
+  arch:
+    - amd64
+    - arm64
+  runner:
+    entrypoint: main
+    language: python
+    version: "3.12"
+  version: 0.0.1
+name: crossref
+plugins:
+  tools:
+    - provider/crossref.yaml
+resource:
+  memory: 1048576
+  permission:
+    model:
+      enabled: true
+      llm: true
+    tool:
+      enabled: true
+tags:
+  - search
+type: plugin
+version: 0.0.3

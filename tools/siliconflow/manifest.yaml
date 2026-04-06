@@ -1,0 +1,35 @@
+author: langgenius
+created_at: "2024-09-20T08:03:44.658609186Z"
+description:
+  en_US:
+    The SiliconFlow plugin provides current image generation, image editing, and video generation tools.
+  zh_CN: 硅基流动插件提供当前可用的图片生成、图片编辑和视频生成工具。
+icon: siliconflow_square.svg
+label:
+  en_US: SiliconFlow
+  zh_CN: 硅基流动
+meta:
+  arch:
+    - amd64
+    - arm64
+  runner:
+    entrypoint: main
+    language: python
+    version: "3.12"
+  version: 0.0.1
+name: siliconflow_tool
+plugins:
+  tools:
+    - provider/siliconflow.yaml
+resource:
+  memory: 1048576
+  permission:
+    model:
+      enabled: true
+      llm: true
+    tool:
+      enabled: true
+tags:
+  - image
+type: plugin
+version: 0.0.8

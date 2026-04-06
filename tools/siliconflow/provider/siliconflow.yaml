@@ -1,0 +1,29 @@
+credentials_for_provider:
+  siliconFlow_api_key:
+    label:
+      en_US: SiliconFlow API Key
+    placeholder:
+      en_US: Please input your SiliconFlow API key
+    required: true
+    type: secret-input
+    url: https://cloud.siliconflow.cn/account/ak
+extra:
+  python:
+    source: provider/siliconflow.py
+identity:
+  author: hjlarry, SiliconFlow, Inc.
+  description:
+    en_US:
+      The SiliconFlow plugin provides current image generation, image editing, and video generation tools.
+    zh_CN: 硅基流动插件提供当前可用的图片生成、图片编辑和视频生成工具。
+  icon: siliconflow_square.svg
+  label:
+    en_US: SiliconFlow
+    zh_CN: 硅基流动
+  name: siliconflow
+  tags:
+    - image
+tools:
+  - tools/image-generate.yaml
+  - tools/image-edit.yaml
+  - tools/video-generate.yaml

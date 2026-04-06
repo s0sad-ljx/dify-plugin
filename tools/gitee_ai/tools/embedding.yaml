@@ -1,0 +1,51 @@
+description:
+  human:
+    en_US: Generate word embeddings using Serverless-supported models (compatible
+      with OpenAI)
+  llm: This tool is used to generate word embeddings from text input.
+extra:
+  python:
+    source: tools/embedding.py
+identity:
+  author: gitee_ai
+  icon: icon.svg
+  label:
+    en_US: embedding
+  name: embedding
+parameters:
+- default: Qwen3-Embedding-0.6B
+  human_description:
+    en_US: Supported Embedding (compatible with OpenAI) interface models
+  enum:
+  - Qwen3-Embedding-0.6B
+  - jina-clip-v1
+  - jina-clip-v2
+  - jina-embeddings-v4
+  - bge-m3
+  - Youtu-Embedding
+  - all-mpnet-base-v2
+  - Qwen3-Embedding-8B
+  - bce-embedding-base_v1
+  - bge-small-zh-v1.5
+  - Qwen3-Embedding-4B
+  - bge-large-zh-v1.5
+  - nomic-embed-code
+  form: form
+  in: path
+  label:
+    en_US: Service Model
+    zh_Hans: 服务模型
+  name: model
+  required: true
+  type: string
+- form: llm
+  human_description:
+    en_US: The text input used to generate embeddings.
+    zh_Hans: 用于生成词向量的输入文本。
+  label:
+    en_US: Input Text
+    zh_Hans: 输入文本
+  llm_description: This text input will be used to generate embeddings.
+  name: inputs
+  required: true
+  type: string
