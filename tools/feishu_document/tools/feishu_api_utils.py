@@ -133,6 +133,9 @@ class FeishuRequest:
 
     def _detect_content_type(self, content: str) -> str:
         """自动检测内容类型是 text 还是 markdown"""
+        # 将字面量 \n 转换为真实换行符，确保兼容不同格式的换行符
+        content_normalized = content.replace(r'\n', '\n').replace('\\n', '\n')
+
         # Markdown 特征检测
         markdown_patterns = [
             r'^#\s+',           # # 标题
@@ -150,9 +153,11 @@ class FeishuRequest:
             r'^>\s+',           # 引用
         ]
         import re
-        for pattern in markdown_patterns:
-            if re.search(pattern, content, re.MULTILINE):
-                return "markdown"
+        # 逐行检查
+        for line in content_normalized.split('\n'):
+            for pattern in markdown_patterns:
+                if re.search(pattern, line):
+                    return "markdown"
         return "text"
 
     def _build_blocks(self, content: str, content_type: str = "text") -> list:
@@ -217,8 +222,12 @@ class FeishuRequest:
         for block in blocks:
             if block.get("block_type") == 31 and "table" in block:  # 表格 block_type = 31
                 table = block.get("table", {})
+                # 删除 table 层的 merge_info
                 if "merge_info" in table:
                     del table["merge_info"]
+                # 删除 table.property 层的 merge_info
+                if "property" in table and "merge_info" in table.get("property", {}):
+                    del table["property"]["merge_info"]
             cleaned_blocks.append(block)
         return cleaned_blocks
 
@@ -234,8 +243,8 @@ class FeishuRequest:
             position: 插入位置，"end" 或 "start"
         """
         # 自动检测内容类型
-        content_type = "text"
-        # content_type = self._detect_content_type(content)
+
+        content_type = self._detect_content_type(content)
 
         if content_type == "markdown":
             # 1. 将 Markdown 转换为文档块
